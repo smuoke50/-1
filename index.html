@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.mzstatic.com https://github.com https://avatars.githubusercontent.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="مَرسى: متجر عربي لتطبيقات الآيفون مفتوحة المصدر. لكل تطبيق رابط كوده المصدري وترخيصه وبصمة SHA-256 لملفه.">
+<meta name="theme-color" content="#1f7a6d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مَرسى">
+<title>مَرسى</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">
+      <img src="assets/icon.svg" alt="" width="32" height="32">
+      <span>مَرسى</span>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="#apps">التطبيقات</a>
+      <a href="#guide">طريقة التثبيت</a>
+      <a href="#safety">الأمان</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">متجر جانبي للآيفون · مفتوح المصدر فقط</p>
+      <h1>تطبيقات تعرف مصدرها،<br>وملفات تستطيع التحقق منها.</h1>
+      <p class="lead">كل تطبيق هنا مشروع مفتوح المصدر. ملفات IPA تُسحب من صفحة إصدارات المشروع نفسه على GitHub، ومعها بصمة SHA-256 والصلاحيات التي يطلبها. لا يطلب المتجر أي ملف تعريف (Profile)، ولا يتتبعك.</p>
+
+      <div class="source-box">
+        <label for="source-url">رابط المصدر لإضافته في SideStore أو AltStore</label>
+        <div class="source-row">
+          <input id="source-url" type="text" readonly dir="ltr">
+          <button class="btn" type="button" id="copy-source">نسخ</button>
+        </div>
+        <div class="source-actions">
+          <a class="btn primary" id="add-sidestore" href="#">أضف إلى SideStore</a>
+          <a class="btn" id="add-altstore" href="#">أضف إلى AltStore</a>
+        </div>
+        <p class="hint" id="sync-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="apps" id="apps" aria-labelledby="apps-title">
+    <div class="section-in">
+      <div class="apps-head">
+        <h2 id="apps-title">التطبيقات</h2>
+        <div class="search">
+          <label class="sr" for="q">ابحث</label>
+          <input id="q" type="search" placeholder="ابحث باسم التطبيق أو وصفه" autocomplete="off">
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </section>
+
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="section-in">
+      <h2 id="guide-title">طريقة التثبيت</h2>
+      <ol class="steps">
+        <li>
+          <h3>ثبّت SideStore</h3>
+          <p>اتبع الدليل الرسمي على <a href="https://sidestore.io" rel="noopener" target="_blank">sidestore.io</a>. تحتاج كمبيوتراً مرة واحدة فقط، وحسابك العادي على Apple. التطبيقات الموقّعة بحساب مجاني تحتاج تجديداً كل ٧ أيام، ويجدده SideStore من الجهاز.</p>
+        </li>
+        <li>
+          <h3>أضف مصدر مَرسى</h3>
+          <p>اضغط «أضف إلى SideStore» في أعلى الصفحة، أو انسخ رابط المصدر ثم افتح SideStore ← المصادر ← زر +، والصقه.</p>
+        </li>
+        <li>
+          <h3>ثبّت ما تريد</h3>
+          <p>تظهر تطبيقات مَرسى داخل SideStore مع تحديثاتها. التطبيقات المتوفرة في App Store لها زر يفتح صفحتها الرسمية مباشرة.</p>
+        </li>
+      </ol>
+      <div class="verify">
+        <h3>تحقق من الملف بنفسك (اختياري)</h3>
+        <p>إن حمّلت ملف IPA يدوياً، قارن بصمته بالبصمة المعروضة في صفحة التطبيق:</p>
+        <pre dir="ltr"><code>shasum -a 256 UTM.ipa          # macOS / Linux
+Get-FileHash UTM.ipa -Algorithm SHA256   # Windows PowerShell</code></pre>
+        <p>إن اختلفت البصمة ولو بحرف واحد فلا تثبّت الملف.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" id="safety" aria-labelledby="safety-title">
+    <div class="section-in">
+      <h2 id="safety-title">كيف يحميك مَرسى</h2>
+      <ul class="rules">
+        <li><b>مفتوح المصدر فقط.</b> لكل تطبيق رابط لكوده وترخيصه. لا نسخ معدّلة ولا مقرصنة.</li>
+        <li><b>من المصدر الأصلي مباشرة.</b> رابط التحميل يجب أن يكون من إصدارات المشروع نفسه على GitHub، وأي رابط آخر يُرفض آلياً.</li>
+        <li><b>بصمة لكل ملف.</b> يحمّل نظام المزامنة كل IPA ويحسب SHA-256 ويقارن حجمه بما يعلنه GitHub.</li>
+        <li><b>فترة تريّث.</b> لا يُضاف الإصدار الجديد قبل مرور ٣ أيام على نشره، حتى يُكتشف أي إصدار مخترق أو معطوب قبل وصوله إليك.</li>
+        <li><b>إصدارات مستقرة فقط.</b> الإصدارات التجريبية والمسودات مستبعدة.</li>
+        <li><b>صلاحيات معلنة.</b> تُقرأ الصلاحيات من ملف Info.plist داخل التطبيق وتُعرض لك قبل التثبيت.</li>
+        <li><b>بلا ملفات تعريف وبلا تتبع.</b> الموقع ثابت، بلا حسابات ولا إعلانات ولا أدوات تحليل.</li>
+      </ul>
+      <p class="warn"><b>تنبيه:</b> أي موقع يطلب منك تثبيت «ملف تعريف» أو «شهادة» ليعطيك تطبيقات مدفوعة مجاناً يستطيع مراقبة جهازك. لا تثبّت منه شيئاً.</p>
+    </div>
+  </section>
+</main>
+
+<main id="detail" hidden></main>
+
+<footer class="foot">
+  <div class="section-in">
+    <p>مَرسى مشروع مجتمعي غير تابع لـ Apple ولا لمطوّري التطبيقات المدرجة. كل تطبيق ملك أصحابه ويُوزَّع وفق ترخيصه.</p>
+    <p><a href="https://github.com/smuoke50/-1" rel="noopener" target="_blank">الكود المصدري للمتجر</a> · <a href="altstore/source.json">ملف المصدر</a></p>
+  </div>
+</footer>
+</body>
+</html>
