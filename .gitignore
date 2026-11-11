@@ -12,3 +12,15 @@
 
 pkg/
 src/
+
+# Next.js / Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and local data
+.env
+.env*.local
+*.db
+*.db-journal
