@@ -73,3 +73,26 @@ python3 -m http.server             # معاينة على http://localhost:8000
 - التطبيقات التي تُثبَّت بحساب Apple مجاني تحتاج تجديداً كل ٧ أيام، ويتولاه SideStore.
 - AltStore 2 قد يرفض تطبيقاً لا يعلن مصدرُه كل صلاحياته (entitlements). الملف الناتج يعلن صلاحيات الخصوصية من `Info.plist` فقط، لذلك SideStore هو الخيار الأساسي.
 - بعض المشاريع لا تنشر ملفات IPA على GitHub، فتظهر بشارة «بانتظار التحقق» أو بزر App Store فقط.
+
+## Better Auth app (Next.js)
+
+Separate from the static store above: a Next.js app with [Better Auth](https://www.better-auth.com) email/password sign-in, backed by SQLite. It is not part of the GitHub Pages deploy (Pages only serves static files).
+
+```bash
+npm install
+cp .env.example .env
+# Put a secret in .env:  openssl rand -base64 32
+npm run auth:migrate   # creates the user, session, account and verification tables in sqlite.db
+npm run dev            # http://localhost:3000
+```
+
+| Name | Purpose |
+| --- | --- |
+| `BETTER_AUTH_SECRET` | Signs and encrypts sessions. At least 32 random characters. |
+| `BETTER_AUTH_URL` | Base URL of the app: `http://localhost:3000` locally, your real `https://` domain in production. |
+| `DATABASE_PATH` | Optional. SQLite file path, default `./sqlite.db`. |
+
+- `lib/auth.ts`: the Better Auth server instance
+- `lib/auth-client.ts`: the React client (`signIn`, `signUp`, `signOut`, `useSession`)
+- `app/api/auth/[...all]/route.ts`: mounts the auth API at `/api/auth/*`
+- `app/page.tsx`: sign-in / sign-up page that shows the current session
